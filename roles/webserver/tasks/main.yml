@@ -1,0 +1,52 @@
+---
+- name: Ensure dnf cache is up to date 
+  ansible.builtin.dnf:
+    update_cache: yes
+
+- name: Install nginx package
+  ansible.builtin.package:
+    name: "{{ nginx_package }}"
+    state: present
+
+- name: Enable and start nginx service
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: started 
+    enabled: yes
+
+- name: Deploy index.html from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart nginx
+
+- name: Ensure firewalld is installed and enabled
+  ansible.builtin.package:
+    name: firewalld
+    state: present
+
+- name: Start and enable firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: yes
+
+- name: Ensure HTTP service allowed in publc zone
+  ansible.posix.firewalld:
+    service: http
+    zone: public
+    permanent: yes
+    immediate: yes
+    state: enabled
+
+- name: Reload firewall to apply changes
+  ansible.builtin.service:
+    name: firewalld
+    state: reloaded
+...
+    
+    
+

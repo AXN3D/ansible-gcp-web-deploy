@@ -1,0 +1,9 @@
+---
+- name: Configure CentOS webservers
+  hosts: webservers
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - webserver
+...

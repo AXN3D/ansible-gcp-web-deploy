@@ -1,0 +1,6 @@
+---
+nginx_package: nginx
+nginx_service_name: nginx
+app_port: 80
+site_title: "Ansible GCP Demo"
+...
